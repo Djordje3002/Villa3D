@@ -1,0 +1,17 @@
+{
+  "name": "villa-sola",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs && node posters.mjs",
+    "bundle": "node build.mjs --quick",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "sharp": "0.35.5"
+  }
+}

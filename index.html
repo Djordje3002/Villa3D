@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6dcd0">
+<meta name="description" content="Explore Villa Sola, a Mediterranean home modelled in Three.js. Follow the light from the living room to the pool terrace.">
+<meta property="og:image" content="https://djordje3002.github.io/Villa3D/view-0.jpg">
+<title>Villa Sola · A private architectural tour</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="tour.js"></script>
+</head>
+<body>
+<main>
+ <div id="stage" role="img" aria-label="Interactive model of a two-storey villa">
+  <img id="still" src="view-0.jpg" alt="">
+  <canvas aria-hidden="true"></canvas>
+ </div>
+ <header>
+  <button data-view="0" class="logo" aria-label="Sola home"><img src="mark.svg" alt="">SOLA</button>
+  <nav aria-label="Tour stops">
+   <button data-view="0" aria-current="true">Overview</button>
+   <button data-view="1">Living</button>
+   <button data-view="2">Kitchen</button>
+   <button data-view="3">Suite</button>
+   <button data-view="4">Pool</button>
+  </nav>
+  <button id="plan"><svg viewBox="0 0 20 20"><path d="M2 2h16v16H2zM2 10h6M11 2v8h7M11 14v4"/></svg>Floor plan</button>
+ </header>
+ <article aria-live="polite" aria-atomic="true">
+  <div class="meta"><i></i><span id="level">Mallorca, Spain</span></div>
+  <h1>Villa Sola</h1>
+  <p id="story">Two floors of warm oak and pale stone open onto a private pool terrace.</p>
+  <button id="play"><svg viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg><span>Play tour</span></button>
+ </article>
+ <div class="hint"><svg viewBox="0 0 20 20"><rect x="4" y="1" width="12" height="18" rx="6"/><path d="M10 5v4"/></svg><span>Scroll to explore</span><b>·</b><span id="drag">Drag to orbit</span></div>
+ <div class="controls">
+  <div class="count"><span id="num">01</span><span class="line"><i></i></span>05</div>
+  <button id="back" aria-label="Previous view"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+  <button id="next" aria-label="Next view"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+ </div>
+</main>
+<dialog aria-labelledby="planTitle">
+ <button id="close" aria-label="Close floor plan">×</button>
+ <div class="meta"><i></i>Villa Sola</div><h2 id="planTitle">Floor plan</h2>
+ <p>Choose a room to move the camera.</p>
+ <h3>Ground floor</h3>
+ <div class="floor">
+  <button data-view="1"><svg viewBox="0 0 100 68"><path d="M11 9h78v23H36v23H11zM11 16h78M36 17v15m26 0V17M11 32h25"/><circle cx="59" cy="47" r="11"/></svg>Living room</button>
+  <button data-view="2"><svg viewBox="0 0 100 68"><path d="M10 8h80v13H10zM19 30h62v17H19zM29 33h15v10H29z"/><circle cx="30" cy="56" r="5"/><circle cx="50" cy="56" r="5"/><circle cx="70" cy="56" r="5"/></svg>Kitchen</button>
+  <button data-view="4"><svg viewBox="0 0 100 68"><path d="M10 10h80v48H10zM21 10v48M30 10v48M39 10v48M48 32q5-6 10 0t10 0t10 0m-30 7q5-6 10 0t10 0t10 0"/></svg>Pool terrace</button>
+ </div>
+ <h3>Upper floor</h3>
+ <div class="floor upper"><button data-view="3"><svg viewBox="0 0 100 68"><path d="M24 6h52v56H24zM24 27h52M29 11h19v11H29zM52 11h19v11H52zM24 51h52"/><circle cx="13" cy="14" r="6"/><circle cx="87" cy="14" r="6"/></svg>Primary suite</button></div>
+ <button data-view="0" class="overview">Return to overview ↗</button>
+</dialog>
+</body></html>
