@@ -1,6 +1,15 @@
 import * as T from 'three'
 import {build} from './villa.mjs'
 
+// A frame timestamp can precede performance.now() in the same callback.
+export function interpolate(from,to,elapsed,duration){
+ if(duration<=0||elapsed>=duration)return to
+ if(elapsed<=0)return from
+ const t=elapsed/duration
+ const value=from+(to-from)*(t*t*t*(10+t*(-15+6*t)))
+ return Math.min(Math.max(from,to),Math.max(Math.min(from,to),value))
+}
+
 // Merge architectural elements into batches by moving part and transparency.
 export function sceneData(light){
  const {parts}=build(),batches=new Map(),sun=new T.Vector3(-.72,.76,1).normalize()

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import * as T from 'three'
-import {sceneData,framing} from './scene.mjs'
+import {sceneData,framing,interpolate} from './scene.mjs'
 import {stops} from './villa.mjs'
 
 test('Lighting covers every vertex and all batch indices resolve',()=>{
@@ -25,6 +25,18 @@ test('Each chapter has an in-frame focus point and fallback',()=>{
      framing(cam,...stop,ratio,ratio<.8?.15:0)
      const focus=new T.Vector3(...stop[1]).project(cam)
      assert.ok(Math.abs(focus.x)<.01&&Math.abs(focus.y)<.4&&focus.z<1)
+   }
+ }
+})
+
+test('Early frames, reversed tours and reduced motion stay on the camera path',()=>{
+ for(const [a,b] of [[0,1],[4,0],[.2,3],[1,0],[3.98,4]]){
+   assert.equal(interpolate(a,b,-16,1650),a)
+   assert.equal(interpolate(a,b,1652,1650),b)
+   assert.equal(interpolate(a,b,-16,0),b)
+   for(let i=-20;i<1660;i++){
+     const p=interpolate(a,b,i,1650)
+     assert.ok(p>=Math.min(a,b)&&p<=Math.max(a,b))
    }
  }
 })

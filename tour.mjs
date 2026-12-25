@@ -1,3 +1,4 @@
+import {interpolate} from './scene.mjs'
 import {setup} from './renderer.mjs'
 const $=s=>document.querySelector(s)
 const stage=$('#stage'),still=$('#still'),canvas=$('canvas'),plan=$('dialog'),play=$('#play')
@@ -56,9 +57,8 @@ function frame(now){
    if(target===4)autoplay(false)
    else go(target+1,true)
  }
- const t=motion.matches||!duration?1:Math.min(1,(now-began)/duration)
  const prev=progress
- progress=t===1?target:start+(target-start)*(t*t*t*(10+t*(-15+6*t)))
+ progress=interpolate(start,target,now-began,motion.matches?0:duration)
  const change=Math.abs(angle-yaw)>.0001
  yaw=(!change||motion.matches)?angle:yaw+(angle-yaw)*(1-Math.exp(-dt/105))
  if(render&&(dirty||change||prev!==progress||(!motion.matches&&progress>3))){
@@ -72,7 +72,10 @@ $('#back').onclick=()=>go(target===0?4:target-1)
 $('#next').onclick=()=>go((target+1)%5)
 $('#plan').onclick=()=>{autoplay(false);plan.showModal()}
 $('#close').onclick=()=>plan.close()
-plan.onclick=e=>{if(e.target===plan&& !plan.matches(':hover'))plan.close()}
+plan.onclick=e=>{
+ const r=plan.getBoundingClientRect()
+ if(e.target===plan&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))plan.close()
+}
 play.onclick=()=>{
  if(!playing&&target===4)go(0)
  autoplay(!playing)
