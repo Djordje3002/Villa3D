@@ -1,10 +1,16 @@
-# Villa Sola
+<h1 align="center">Villa Sola</h1>
 
-**[Open the live 3D tour ↗](https://djordje3002.github.io/Villa3D/)** · [Explore the model](villa.mjs) · [See the lighting code](bake.cpp)
+<p align="center">Walk through a two-storey Mallorca villa, from the timber screens at the entrance to the pool terrace.</p>
 
-Villa Sola is a fictional home on Mallorca, built as an interactive architectural model. Drag the façade to see how the two floors fit together, then scroll. The glass doors slide open and the camera moves from a room-wide view to the details of the kitchen island.
+<p align="center"><a href="https://djordje3002.github.io/Villa3D/"><strong>Tour the villa ↗</strong></a> &nbsp; · &nbsp; Three.js · C++ · Baked lighting</p>
 
 [![The two-storey Villa Sola model with timber screens, floor-to-ceiling windows and a pool](view-0.jpg)](https://djordje3002.github.io/Villa3D/)
+
+[Explore the model](villa.mjs) · [See the lighting code](bake.cpp)
+
+## Watch the doorway
+
+Slow down as you approach the kitchen. The glass doors retract while the camera changes its focus from the whole room to the island. All five views belong to one model, so you can look back from the pool and see the room you just crossed.
 
 ## Try the tour
 
@@ -45,3 +51,5 @@ GitHub Pages serves the root of `main`. Commit the rebuilt assets with source ch
 ## Credits
 
 A creative development project by [Djordje3002](https://github.com/Djordje3002). The architecture, interface and models are a portfolio concept. The browser bundle includes [Three.js](THREE-LICENSE.txt) under the MIT license.
+
+[Tour the villa ↗](https://djordje3002.github.io/Villa3D/) · [More interactive projects](https://github.com/Djordje3002#03--creative-development--3d)
